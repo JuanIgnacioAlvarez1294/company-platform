@@ -16,7 +16,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/health", "/h2-console/**").permitAll()
+                        .requestMatchers(
+                                "/health",
+                                "/h2-console/**",
+                                "/auth/login"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers
