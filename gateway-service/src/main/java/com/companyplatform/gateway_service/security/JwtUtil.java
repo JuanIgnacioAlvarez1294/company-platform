@@ -13,11 +13,15 @@ public class JwtUtil {
         this.key = key;
     }
 
-    public Claims validateToken(String token) {
+    public Claims getClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
+    }
+
+    public String getRole(String token) {
+        return getClaims(token).get("role", String.class);
     }
 }

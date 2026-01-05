@@ -3,10 +3,10 @@ package com.companyplatform.gateway_service.config;
 import com.companyplatform.gateway_service.security.JwtAuthenticationFilter;
 import com.companyplatform.gateway_service.security.JwtUtil;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 import java.nio.charset.StandardCharsets;
 
@@ -24,20 +24,22 @@ public class GatewayConfig {
     }
 
     @Bean
-    public RouteLocator routes(RouteLocatorBuilder builder, JwtUtil jwtUtil) {
-
+    public RouteLocator routes(
+            RouteLocatorBuilder builder,
+            JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
         return builder.routes()
                 .route("auth-service", r -> r
                         .path("/auth/**")
-                        .uri("http://localhost:8081")
-                )
-                .route("protected-services", r -> r
-                        .path("/**")
-                        .filters(f -> f.filter(
-                                new JwtAuthenticationFilter(jwtUtil)
-                        ))
-                        .uri("http://localhost:8081")
-                )
+                        .uri("http://localhost:8081"))
+                .route("admin-routes", r -> r
+                        .path("/admin/**")
+                        .filters(f -> f.filter(jwtAuthenticationFilter))
+                        .uri("http://localhost:8081"))
+                .route("user-routes", r -> r
+                        .path("/user/**")
+                        .filters(f -> f.filter(jwtAuthenticationFilter))
+                        .uri("http://localhost:8081"))
                 .build();
     }
 }
