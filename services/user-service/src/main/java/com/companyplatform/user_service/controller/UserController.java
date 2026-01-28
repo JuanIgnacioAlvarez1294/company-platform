@@ -1,9 +1,9 @@
 package com.companyplatform.user_service.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.companyplatform.user_service.entity.UserEntity;
+import com.companyplatform.user_service.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -11,21 +11,28 @@ import java.util.Map;
 @RequestMapping("/users")
 public class UserController {
 
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
     @GetMapping("/me")
-    public Map<String, String> me(
-            @RequestHeader(value = "X-User-Username", required = false, defaultValue = "Desconocido") String username,
-            @RequestHeader(value = "X-User-Role", required = false, defaultValue = "Ninguno") String role
+    public UserEntity me(
+            @RequestHeader("X-User-Username") String username,
+            @RequestHeader("X-User-Role") String role
     ) {
-        return Map.of(
-                "username", username,
-                "role", role,
-                "service", "user-service",
-                "status", "authenticated"
-        );
+        return userService.getOrCreateUser(username, role);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/stats")
+    public Map<String, Long> stats() {
+        return userService.getStats();
     }
 
     @GetMapping("/test")
     public Map<String, String> test() {
-        return Map.of("message", "Conexión exitosa desde el Gateway");
+        return Map.of("message", "User service público OK");
     }
 }
