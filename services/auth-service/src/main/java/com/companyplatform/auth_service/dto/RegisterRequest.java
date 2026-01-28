@@ -1,6 +1,6 @@
 package com.companyplatform.auth_service.dto;
 
-public class LoginRequest {
+public class RegisterRequest {
 
     private String username;
     private String password;
