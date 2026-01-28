@@ -22,30 +22,18 @@ public class GatewayConfig {
     }
 
     @Bean
-    public RouteLocator routes(
-            RouteLocatorBuilder builder,
-            JwtAuthenticationFilter jwtAuthenticationFilter
-    ) {
+    public RouteLocator routes(RouteLocatorBuilder builder) {
         return builder.routes()
-
-                // 🔓 AUTH (login público)
+                // 🔓 AUTH (Registro y Login)
                 .route("auth-service", r -> r
                         .path("/auth/**")
                         .uri("lb://AUTH-SERVICE")
                 )
-
-                // 🔐 ADMIN
-                .route("admin-routes", r -> r
-                        .path("/admin/**")
-                        .uri("lb://AUTH-SERVICE")
+                // 🔐 USERS (Información de perfil, etc)
+                .route("user-service", r -> r
+                        .path("/users/**")
+                        .uri("lb://USER-SERVICE")
                 )
-
-                // 🔐 USER
-                .route("user-routes", r -> r
-                        .path("/user/**")
-                        .uri("lb://AUTH-SERVICE")
-                )
-
                 .build();
     }
 }

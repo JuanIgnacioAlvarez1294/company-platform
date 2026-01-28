@@ -26,11 +26,17 @@ public class JwtAuthenticationFilter implements WebFilter {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+        String path = exchange.getRequest().getURI().getPath();
+
+        // ✅ PASO 1: Si la ruta es /auth (registro/login), ignoramos el filtro
+        if (path.startsWith("/auth/")) {
+            return chain.filter(exchange);
+        }
+
         String authHeader = exchange.getRequest()
                 .getHeaders()
                 .getFirst(HttpHeaders.AUTHORIZATION);
 
-        // Si no hay token o no empieza con Bearer, seguimos la cadena sin autenticar
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return chain.filter(exchange);
         }
@@ -43,30 +49,29 @@ public class JwtAuthenticationFilter implements WebFilter {
             return exchange.getResponse().setComplete();
         }
 
-        // Extraemos la información usando tus nuevos métodos
+        // Extraemos la información
         String username = jwtUtil.getUsername(token);
         String role = jwtUtil.getRole(token);
 
-        // 1. Mutamos el Request para inyectar los headers personalizados
-        // Esto permite que AUTH-SERVICE reciba los headers "X-User-Username" y "X-User-Role"
+        // ✅ PASO 2: Normalizamos el rol. Si viene "ADMIN", lo pasamos como "ROLE_ADMIN"
+        String finalRole = role.startsWith("ROLE_") ? role : "ROLE_" + role;
+
         ServerHttpRequest mutatedRequest = exchange.getRequest()
                 .mutate()
                 .header("X-User-Username", username)
-                .header("X-User-Role", role)
+                .header("X-User-Role", finalRole) // Inyectamos con ROLE_ para que sea estándar
                 .build();
 
         ServerWebExchange mutatedExchange = exchange.mutate()
                 .request(mutatedRequest)
                 .build();
 
-        // 2. Creamos el objeto de autenticación para el contexto de Spring Security local (del Gateway)
         Authentication auth = new UsernamePasswordAuthenticationToken(
                 username,
                 null,
-                List.of(new SimpleGrantedAuthority("ROLE_" + role))
+                List.of(new SimpleGrantedAuthority(finalRole))
         );
 
-        // 3. Continuamos con el exchange mutado y escribimos en el SecurityContext reactivo
         return chain.filter(mutatedExchange)
                 .contextWrite(ReactiveSecurityContextHolder.withAuthentication(auth));
     }
