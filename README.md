@@ -1,44 +1,48 @@
-# ⚡ Láser Divino - Appointment Management System
+# 🏗️ Company Platform – Microservices Architecture (B2B)
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![MercadoPago](https://img.shields.io/badge/Mercado_Pago-009EE3?style=for-the-badge&logo=mercadopago&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
-Solución integral **Full Stack** diseñada para la digitalización y gestión de centros de estética. [cite_start]Este sistema automatiza la reserva de turnos y centraliza la administración comercial en una única plataforma[cite: 36].
-
----
-
-## 🎯 El Proyecto
-[cite_start]**Láser Divino** nace de la necesidad de optimizar procesos manuales, ofreciendo una experiencia de usuario fluida tanto para el cliente final como para el administrador[cite: 13, 37].
-
-### ✨ Funcionalidades Clave
-* **Reserva de Turnos:** Calendario interactivo con validación de horarios disponibles.
-* **Pasarela de Pagos:** Integración con **Mercado Pago** para la confirmación de señas y servicios en tiempo real.
-* [cite_start]**Gestión de Usuarios:** Autenticación robusta y perfiles personalizados mediante **Firebase Auth**[cite: 17].
-* **Panel Administrativo:** Control total sobre la agenda, servicios y estados de pago.
+Plataforma empresarial basada en una **arquitectura de microservicios** escalable. Este proyecto demuestra la implementación de patrones de diseño distribuidos, seguridad centralizada y contenedores.
 
 ---
 
-## 🗺️ Roadmap de Desarrollo
+## 🚀 Arquitectura del Sistema
+El sistema utiliza **Spring Cloud** para gestionar la complejidad de la red y la comunicación entre servicios.
 
-| Fase | Descripción | Estado |
+### Componentes de Infraestructura
+* **Discovery Server (Eureka):** Registro y localización dinámica de servicios.
+* **API Gateway:** Punto de entrada único que gestiona el ruteo y la seguridad con JWT.
+* **Auth Service:** Gestión de autenticación y generación de tokens de seguridad.
+* **User Service:** Microservicio dedicado a la lógica de usuarios y estadísticas.
+
+---
+
+## 🗺️ Roadmap Profesional
+
+| Fase | Descripción Técnica | Estado |
 | :--- | :--- | :--- |
-| **Fase 1** | [cite_start]Diseño UI/UX con **Tailwind CSS** y arquitectura base en **Next.js**[cite: 16]. | ✅ Completado |
-| **Fase 2** | [cite_start]Integración de **Firebase Firestore** y lógica de turnos asíncronos[cite: 17]. | ✅ Completado |
-| **Fase 3** | Implementación del SDK de **Mercado Pago** y flujo de checkout dinámico. | 🛠️ En Proceso |
-| **Fase 4** | Sistema de notificaciones automáticas y dashboard de métricas comerciales. | 🚀 Próximamente |
+| **Fase 1: Infraestructura** | Configuración de Eureka Server y API Gateway con Spring Cloud. | ✅ Completado |
+| **Fase 2: Seguridad** | Implementación de **JWT** y comunicación segura entre servicios. | ✅ Completado |
+| **Fase 3: Contenerización** | Creación de imágenes Docker y orquestación con Docker Compose. | ✅ Completado |
+| **Fase 4: Frontend** | Desarrollo de interfaz administrativa con **React** y **Tailwind**. | 🛠️ En Proceso |
+| **Fase 5: Mensajería** | Integración de **Apache Kafka** para comunicación asíncrona. | 🚀 Próximamente |
+
+> **Autor:** [Juan Ignacio Alvarez](https://www.linkedin.com/in/juanignacio-tech) | *Licenciado en Informática*
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
-* [cite_start]**Frontend:** React 18, Next.js 14, Tailwind CSS[cite: 15, 16].
-* [cite_start]**Backend as a Service (BaaS):** Firebase (Auth, Firestore)[cite: 17].
-* **Pagos:** Mercado Pago API.
-* [cite_start]**Metodología:** Desarrollo ágil bajo marco **SCRUM**.
+## 🛠️ Tecnologías y Herramientas
+* **Backend:** Java 17, Spring Boot 3, Spring Cloud.
+* **Seguridad:** JSON Web Tokens (JWT).
+* **Infraestructura:** Docker & Docker Compose.
+* **Bases de Datos:** PostgreSQL / MySQL.
 
 ---
 
-## 👨‍💻 Autor
-[cite_start]**Juan Ignacio Alvarez** *Licenciado en Informática*   
-[cite_start]🔗 [LinkedIn](https://www.linkedin.com/in/juanignacio-tech) [cite: 5] | 🌐 [Portfolio](https://my-portafolio-5b6df.web.app/)
+## 🐳 Ejecución con Docker
+Para levantar todo el ecosistema de servicios:
+```bash
+docker-compose up --build
